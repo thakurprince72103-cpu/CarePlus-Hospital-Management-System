@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263445;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #173b65;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #e2e8f0;
+            color: #263445;
+        }
+
+        .read-btn {
+            background: #2878b5;
+            color: white;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #cbd5e1;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .notification-card.unread {
+            border-left-color: #2878b5;
+            background: #f0f7ff;
+        }
+
+        .notification-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .notification-top h3 {
+            color: #173b65;
+            font-size: 18px;
+        }
+
+        .status {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .unread-status {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .read-status {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .message {
+            color: #526174;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .notification-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .date {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .open-btn {
+            background: #2878b5;
+            color: white;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+            color: #718096;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+            color: #173b65;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>🔔 Notifications</h1>
+
+            <p class="subtitle">
+                You have {{ unread_count }} unread notification(s).
+            </p>
+        </div>
+
+        <div class="header-actions">
+
+            <a href="{% url 'dashboard' %}" class="btn back-btn">
+                Back to Dashboard
+            </a>
+
+            {% if unread_count > 0 %}
+            <form method="POST"
+                  action="{% url 'mark_all_notifications_read' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn read-btn">
+                    Mark All as Read
+                </button>
+            </form>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    {% for notification in notifications %}
+
+    <div class="notification-card
+        {% if not notification.is_read %}unread{% endif %}">
+
+        <div class="notification-top">
+
+            <h3>{{ notification.title }}</h3>
+
+            {% if notification.is_read %}
+                <span class="status read-status">Read</span>
+            {% else %}
+                <span class="status unread-status">Unread</span>
+            {% endif %}
+
+        </div>
+
+        <p class="message">
+            {{ notification.message }}
+        </p>
+
+        <div class="notification-footer">
+
+            <span class="date">
+                {{ notification.created_at|date:"d M Y, h:i A" }}
+            </span>
+
+            {% if not notification.is_read %}
+
+            <form method="POST"
+                  action="{% url 'mark_notification_read' notification.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="open-btn">
+                    {% if notification.link %}
+                        View Notification →
+                    {% else %}
+                        Mark as Read
+                    {% endif %}
+                </button>
+
+            </form>
+
+            {% elif notification.link %}
+
+            <a href="{{ notification.link }}" class="btn read-btn">
+                Open →
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h2>🔔 No Notifications</h2>
+        <p>You don't have any notifications right now.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

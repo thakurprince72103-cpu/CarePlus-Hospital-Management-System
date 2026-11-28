@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Bill | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #10548d;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --text: #26384e;
+            --muted: #8190a4;
+            --border: #dce6ef;
+            --white: #ffffff;
+            --danger: #dc5050;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 18px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #e3edf5;
+            box-shadow: 0 7px 28px rgba(25, 55, 85, 0.07);
+        }
+
+        /* HEADER */
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 25px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #e8eef4;
+        }
+
+        .header-icon {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e7f2fc;
+            border-radius: 12px;
+            font-size: 29px;
+        }
+
+        .form-header h1 {
+            color: var(--navy);
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .bill-id {
+            display: inline-block;
+            margin-top: 9px;
+            padding: 6px 11px;
+            background: #eaf3fc;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* FORM FIELDS */
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        form p > label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #40546b;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fbfdff;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .helptext {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        /* VALIDATION */
+
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 7px 0 0;
+            color: var(--danger);
+            font-size: 12px;
+        }
+
+        .form-errors {
+            background: #fff1f1;
+            border: 1px solid #ffd1d1;
+            color: #b83232;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+
+        .form-errors strong {
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        /* BILLING NOTE */
+
+        .billing-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            background: #f2f8fe;
+            border: 1px solid #dceaf7;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 23px;
+        }
+
+        .note-icon {
+            font-size: 19px;
+        }
+
+        .billing-note p {
+            color: #52677e;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .billing-note strong {
+            color: var(--navy);
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 27px;
+            padding-top: 24px;
+            border-top: 1px solid #e8eef4;
+        }
+
+        .submit-btn {
+            flex: 1;
+            padding: 14px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 5px 12px rgba(23, 105, 170, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 20px;
+            background: #edf3f9;
+            color: #52677e;
+            border: 1px solid #e0e8f0;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #dfeaf5;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aa7b6;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 10px;
+            }
+
+            .container {
+                padding: 23px 17px;
+            }
+
+            .form-header h1 {
+                font-size: 21px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn,
+            .back-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="form-header">
+
+            <div class="header-icon">
+                ✎
+            </div>
+
+            <div>
+                <h1>Edit Bill Information</h1>
+
+                <p class="subtitle">
+                    Update patient billing and payment information.
+                </p>
+
+                <span class="bill-id">
+                    BILL #{{ bill.id }}
+                </span>
+            </div>
+
+        </div>
+
+        <!-- BILL FORM -->
+
+        <h2 class="section-title">Billing Information</h2>
+
+        <div class="billing-note">
+            <span class="note-icon">ℹ️</span>
+
+            <p>
+                <strong>Important:</strong>
+                Review the patient, appointment and charge details
+                carefully before saving the updated bill.
+            </p>
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    <strong>Please correct the errors below.</strong>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {{ form.as_p }}
+
+            <div class="form-actions">
+
+                <button type="submit" class="submit-btn">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'bill_list' %}" class="back-btn">
+                    ← Back to Bill List
+                </a>
+
+            </div>
+
+        </form>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billing Management | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #10548d;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --white: #ffffff;
+            --text: #26384e;
+            --muted: #8190a4;
+            --border: #e4edf5;
+            --success: #15966a;
+            --danger: #dc5050;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 25px;
+        }
+
+        .container {
+            max-width: 1550px;
+            margin: auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 25px rgba(25, 55, 85, 0.07);
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: var(--navy);
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .back-btn {
+            background: #edf3f9;
+            color: #52677e;
+            border: 1px solid #e0e8f0;
+        }
+
+        .back-btn:hover {
+            background: #dfeaf5;
+        }
+
+        /* SEARCH SECTION */
+
+        .search-section {
+            background: #f7faff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 19px;
+            margin-bottom: 25px;
+        }
+
+        .search-title {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 13px 15px;
+            background: white;
+            color: var(--text);
+            border: 1px solid #dce5ef;
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+        }
+
+        .search-btn,
+        .reset-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 21px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .reset-btn {
+            background: #e9eef4;
+            color: #52657b;
+        }
+
+        .reset-btn:hover {
+            background: #dce5ef;
+        }
+
+        /* TABLE HEADING */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .table-heading h2 {
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .table-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* BILL TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1400px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f2f7fc;
+        }
+
+        th {
+            padding: 16px 13px;
+            text-align: left;
+            color: #62758c;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 13px;
+            color: #52647a;
+            font-size: 12px;
+            border-bottom: 1px solid #edf1f6;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f5faff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .bill-id {
+            color: #8493a5;
+            font-weight: 700;
+        }
+
+        .invoice-number {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .patient-name {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .total-amount {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* PAYMENT STATUS */
+
+        .payment-select {
+            min-width: 105px;
+            padding: 9px 10px;
+            border: 1px solid #dce5ef;
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .payment-select:focus {
+            border-color: var(--primary);
+        }
+
+        .payment-select.pending {
+            background: #fff8e9;
+            color: #a66a00;
+            border-color: #f5dfaf;
+        }
+
+        .payment-select.paid {
+            background: #e9f8ef;
+            color: #148456;
+            border-color: #c5ead5;
+        }
+
+        .payment-select.failed {
+            background: #fff0f0;
+            color: #d34848;
+            border-color: #f5d0d0;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 8px 11px;
+            color: white;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .view-btn {
+            background: #1769aa;
+        }
+
+        .view-btn:hover {
+            background: #10548d;
+        }
+
+        .edit-btn {
+            background: #64748b;
+        }
+
+        .edit-btn:hover {
+            background: #475569;
+        }
+
+        .delete-btn {
+            background: #dc5050;
+        }
+
+        .delete-btn:hover {
+            background: #bd3535;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            font-size: 14px;
+            white-space: normal;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+            color: #9aa7b6;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 14px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .header-actions .btn {
+                flex: 1;
+            }
+
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-input {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .search-btn,
+            .reset-btn {
+                width: 100%;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="heading">
+                <h1>Billing Management</h1>
+
+                <p class="subtitle">
+                    Manage invoices, patient payments and billing records.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <a href="/" class="btn back-btn">
+                    ← Dashboard
+                </a>
+
+                <a href="{% url 'add_bill' %}" class="btn add-btn">
+                    ＋ Create New Bill
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <p class="search-title">Search Billing Records</p>
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    class="search-input"
+                    placeholder="Search by patient name, bill ID or payment status..."
+                >
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a href="{% url 'bill_list' %}" class="reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- BILL TABLE -->
+
+        <div class="table-heading">
+
+            <h2>Invoice Records</h2>
+
+            <span class="table-label">
+                Hospital Billing Directory
+            </span>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Invoice Number</th>
+                        <th>Patient</th>
+                        <th>Appointment</th>
+                        <th>Consultation Fee</th>
+                        <th>Medicine Charges</th>
+                        <th>Other Charges</th>
+                        <th>Total Amount</th>
+                        <th>Payment Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for bill in bills %}
+
+                    <tr>
+
+                        <td class="bill-id">
+                            #{{ bill.id }}
+                        </td>
+
+                        <td class="invoice-number">
+                            {{ bill.invoice_number|default:"Not Generated" }}
+                        </td>
+
+                        <td class="patient-name">
+                            {{ bill.patient.name }}
+                        </td>
+
+                        <td>
+                            #{{ bill.appointment.id }}
+                        </td>
+
+                        <td>
+                            ₹{{ bill.consultation_fee }}
+                        </td>
+
+                        <td>
+                            ₹{{ bill.medicine_charges }}
+                        </td>
+
+                        <td>
+                            ₹{{ bill.other_charges }}
+                        </td>
+
+                        <td class="total-amount">
+                            ₹{{ bill.total_amount }}
+                        </td>
+
+                        <!-- PAYMENT STATUS -->
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                action="{% url 'update_payment_status' bill.id %}">
+
+                                {% csrf_token %}
+
+                                <select
+                                    name="payment_status"
+                                    class="payment-select {% if bill.payment_status == 'Paid' %}paid{% elif bill.payment_status == 'Failed' %}failed{% else %}pending{% endif %}"
+                                    onchange="this.form.submit()">
+
+                                    <option value="Pending"
+                                        {% if bill.payment_status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Paid"
+                                        {% if bill.payment_status == 'Paid' %}selected{% endif %}>
+                                        Paid
+                                    </option>
+
+                                    <option value="Failed"
+                                        {% if bill.payment_status == 'Failed' %}selected{% endif %}>
+                                        Failed
+                                    </option>
+
+                                </select>
+
+                            </form>
+
+                        </td>
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a
+                                    href="{% url 'bill_detail' bill.id %}"
+                                    class="action-btn view-btn">
+                                    View
+                                </a>
+
+                                <a
+                                    href="{% url 'edit_bill' bill.id %}"
+                                    class="action-btn edit-btn">
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{% url 'delete_bill' bill.id %}"
+                                    class="action-btn delete-btn">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="10" class="empty">
+                            <span class="empty-icon">💳</span>
+                            No billing records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

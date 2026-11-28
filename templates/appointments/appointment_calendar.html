@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointment Calendar | CarePlus Hospital</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #10548d;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --muted: #8190a4;
+            --border: #e4edf5;
+        }
+
+        body {
+            background: var(--background);
+            color: #26384e;
+            min-height: 100vh;
+            padding: 35px 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 28px;
+        }
+
+        .page-header h1 {
+            color: var(--navy);
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* LEGEND */
+
+        .legend-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 17px 20px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .legend-title {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #62758c;
+            font-size: 12px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .pending-dot {
+            background: #f59e0b;
+        }
+
+        .confirmed-dot {
+            background: #2878b5;
+        }
+
+        .completed-dot {
+            background: #16a34a;
+        }
+
+        .cancelled-dot {
+            background: #dc2626;
+        }
+
+        /* CALENDAR CARD */
+
+        .calendar-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 22px rgba(25, 55, 85, 0.05);
+        }
+
+        .calendar-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .calendar-heading h2 {
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .calendar-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        #calendar {
+            width: 100%;
+            min-height: 500px;
+        }
+
+        /* FULLCALENDAR THEME */
+
+        .fc {
+            color: #26384e;
+            font-size: 13px;
+        }
+
+        .fc .fc-toolbar-title {
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .fc .fc-button {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+            border-radius: 6px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            text-transform: capitalize;
+            box-shadow: none !important;
+            padding: 8px 12px !important;
+        }
+
+        .fc .fc-button:hover {
+            background: var(--primary-dark) !important;
+            border-color: var(--primary-dark) !important;
+        }
+
+        .fc .fc-button:disabled {
+            background: #8caac2 !important;
+            border-color: #8caac2 !important;
+            opacity: 0.8;
+        }
+
+        .fc .fc-button-primary:not(:disabled).fc-button-active {
+            background: var(--navy) !important;
+            border-color: var(--navy) !important;
+        }
+
+        .fc .fc-col-header-cell {
+            background: #f2f7fc;
+            padding: 11px 0;
+        }
+
+        .fc .fc-col-header-cell-cushion {
+            color: #52677e;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .fc .fc-daygrid-day-number {
+            color: #52677e;
+            text-decoration: none;
+            padding: 9px;
+        }
+
+        .fc .fc-daygrid-day.fc-day-today {
+            background: #edf6ff;
+        }
+
+        .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin: 5px;
+        }
+
+        .fc .fc-event {
+            border: none;
+            border-radius: 5px;
+            padding: 4px 6px;
+            margin: 2px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .fc .fc-event:hover {
+            opacity: 0.85;
+        }
+
+        .fc .fc-daygrid-event-dot {
+            display: none;
+        }
+
+        .fc-theme-standard td,
+        .fc-theme-standard th,
+        .fc-theme-standard .fc-scrollgrid {
+            border-color: #e7edf4;
+        }
+
+        .fc .fc-list-event:hover td {
+            background: #f2f8fd;
+        }
+
+        /* FOOTER AND BUTTONS */
+
+        .bottom-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .calendar-note {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #9aa7b6;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            body {
+                padding: 18px 10px;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .calendar-card {
+                padding: 12px;
+            }
+
+            .fc .fc-toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+            }
+
+            .fc .fc-toolbar-title {
+                font-size: 17px;
+            }
+
+            .fc .fc-toolbar-chunk {
+                display: flex;
+                justify-content: center;
+            }
+
+            .fc .fc-button {
+                font-size: 10px !important;
+                padding: 7px 8px !important;
+            }
+
+            .legend-card {
+                gap: 13px;
+            }
+
+            .bottom-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .back-btn {
+                width: 100%;
+            }
+
+            #calendar {
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-header">
+
+            <div class="header-left">
+
+                <div class="header-icon">
+                    📅
+                </div>
+
+                <div>
+                    <h1>Appointment Calendar</h1>
+
+                    <p class="subtitle">
+                        View and manage hospital appointments by date and time.
+                    </p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- STATUS LEGEND -->
+
+        <section class="legend-card">
+
+            <span class="legend-title">Appointment Status:</span>
+
+            <div class="legend-item">
+                <span class="legend-dot pending-dot"></span>
+                Pending
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot confirmed-dot"></span>
+                Confirmed
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot completed-dot"></span>
+                Completed
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-dot cancelled-dot"></span>
+                Cancelled
+            </div>
+
+        </section>
+
+        <!-- CALENDAR -->
+
+        <section class="calendar-card">
+
+            <div class="calendar-heading">
+
+                <div>
+                    <h2>Hospital Appointment Schedule</h2>
+                    <p>Select an appointment to view its details.</p>
+                </div>
+
+            </div>
+
+            <div id="calendar"></div>
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <div class="bottom-actions">
+
+            <p class="calendar-note">
+                CarePlus Hospital — Appointment Scheduling System
+            </p>
+
+            {% if is_doctor %}
+                <a href="{% url 'doctor_dashboard' %}" class="back-btn">
+                    ← Back to Doctor Dashboard
+                </a>
+            {% else %}
+                <a href="{% url 'dashboard' %}" class="back-btn">
+                    ← Back to Dashboard
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System. All rights reserved.
+        </div>
+
+    </div>
+
+    <!-- CALENDAR DATA -->
+
+    {{ calendar_events|json_script:"calendar-events-data" }}
+
+    <!-- FULLCALENDAR JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const calendarElement = document.getElementById('calendar');
+
+            const events = JSON.parse(
+                document.getElementById('calendar-events-data').textContent
+            );
+
+            if (typeof FullCalendar === 'undefined') {
+                calendarElement.innerHTML =
+                    '<p style="color:red; text-align:center; padding:30px;">Calendar library could not load. Please check your internet connection.</p>';
+                return;
+            }
+
+            const calendar = new FullCalendar.Calendar(calendarElement, {
+
+                initialView: 'dayGridMonth',
+
+                height: 'auto',
+
+                dayMaxEvents: 3,
+
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+
+                events: events,
+
+                eventClick: function (info) {
+
+                    if (info.event.url) {
+                        info.jsEvent.preventDefault();
+                        window.location.href = info.event.url;
+                    }
+
+                }
+
+            });
+
+            calendar.render();
+
+        });
+    </script>
+
+</body>
+</html>

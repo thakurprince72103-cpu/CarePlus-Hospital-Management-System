@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Management | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #10548d;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --white: #ffffff;
+            --text: #26384e;
+            --muted: #8190a4;
+            --border: #e4edf5;
+            --success: #148456;
+            --danger: #dc5050;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 25px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 25px rgba(25, 55, 85, 0.07);
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: var(--navy);
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 19px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(23, 105, 170, 0.2);
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 22px;
+        }
+
+        .message {
+            background: #e9f8ef;
+            color: #148456;
+            border: 1px solid #ccebd9;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* TABLE HEADING */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .table-heading h2 {
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .table-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f2f7fc;
+        }
+
+        th {
+            padding: 16px 14px;
+            text-align: left;
+            color: #62758c;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 14px;
+            color: #52647a;
+            font-size: 13px;
+            border-bottom: 1px solid #edf1f6;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f5faff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .staff-id {
+            color: #8493a5;
+            font-weight: 700;
+        }
+
+        .username {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .staff-name {
+            color: #40546b;
+            font-weight: 600;
+        }
+
+        .email {
+            color: #60758b;
+        }
+
+        /* ROLE BADGES */
+
+        .role-badges {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .role {
+            display: inline-block;
+            background: #eaf3fc;
+            color: var(--primary);
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* ACCOUNT STATUS */
+
+        .active,
+        .inactive {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .active {
+            background: #e7f7ef;
+            color: var(--success);
+        }
+
+        .inactive {
+            background: #fff0f0;
+            color: var(--danger);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            display: inline-block;
+            background: currentColor;
+            border-radius: 50%;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .action-form {
+            display: inline-block;
+            margin: 0;
+        }
+
+        .action-btn {
+            min-width: 85px;
+            padding: 9px 11px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .deactivate-btn {
+            background: #d97706;
+        }
+
+        .deactivate-btn:hover {
+            background: #b45309;
+        }
+
+        .activate-btn {
+            background: #168653;
+        }
+
+        .activate-btn:hover {
+            background: #116b41;
+        }
+
+        .delete-btn {
+            background: #dc5050;
+        }
+
+        .delete-btn:hover {
+            background: #bd3535;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* BACK BUTTON */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            padding: 11px 17px;
+            background: #edf5fc;
+            color: var(--primary);
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            background: #dcecf9;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+            color: #9aa7b6;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 14px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="heading">
+                <h1>Staff Management</h1>
+
+                <p class="subtitle">
+                    Manage hospital staff accounts, roles and account access.
+                </p>
+            </div>
+
+            <a href="{% url 'create_staff' %}" class="add-btn">
+                ＋ Create Staff Account
+            </a>
+
+        </div>
+
+        <!-- MESSAGES -->
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- STAFF TABLE -->
+
+        <div class="table-heading">
+            <h2>Hospital Staff Members</h2>
+            <span class="table-label">Staff Account Directory</span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Staff ID</th>
+                        <th>Username</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Role</th>
+                        <th>Account Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for staff in users %}
+
+                    <tr>
+
+                        <td class="staff-id">#{{ staff.id }}</td>
+
+                        <td class="username">{{ staff.username }}</td>
+
+                        <td class="staff-name">
+                            {{ staff.get_full_name|default:"Not Provided" }}
+                        </td>
+
+                        <td class="email">
+                            {{ staff.email|default:"Not Provided" }}
+                        </td>
+
+                        <td>
+                            <div class="role-badges">
+
+                                {% for group in staff.groups.all %}
+                                    {% if group.name == 'Doctor' or group.name == 'Receptionist' %}
+                                        <span class="role">{{ group.name }}</span>
+                                    {% endif %}
+                                {% endfor %}
+
+                            </div>
+                        </td>
+
+                        <td>
+
+                            {% if staff.is_active %}
+
+                                <span class="active">
+                                    <span class="status-dot"></span>
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="inactive">
+                                    <span class="status-dot"></span>
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <!-- ACTIVATE / DEACTIVATE: NO CONFIRM POPUP -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'toggle_staff_status' staff.id %}"
+                                    class="action-form">
+
+                                    {% csrf_token %}
+
+                                    {% if staff.is_active %}
+
+                                        <button type="submit" class="action-btn deactivate-btn">
+                                            Deactivate
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="submit" class="action-btn activate-btn">
+                                            Activate
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                                <!-- DELETE: CONFIRMATION RETAINED -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'delete_staff_user' staff.id %}"
+                                    class="action-form"
+                                    onsubmit="return confirm('WARNING! Permanently delete this staff account? This action cannot be undone.');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="action-btn delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No staff members found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a href="/" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

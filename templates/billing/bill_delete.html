@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Bill | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --muted: #8190a4;
+            --border: #e4edf5;
+            --danger: #dc5050;
+        }
+
+        body {
+            background: var(--background);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 530px;
+            padding: 38px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(25, 55, 85, 0.08);
+        }
+
+        /* WARNING ICON */
+
+        .warning-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            background: #fff0f0;
+            border: 1px solid #ffdada;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+        }
+
+        h1 {
+            color: var(--navy);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 23px;
+        }
+
+        /* BILL INFORMATION */
+
+        .bill-card {
+            background: #f5f9fd;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+            margin: 22px 0;
+            text-align: left;
+        }
+
+        .bill-heading {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+            text-align: center;
+        }
+
+        .bill-id {
+            display: inline-block;
+            background: #e5f0fa;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .bill-id-wrapper {
+            text-align: center;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #e5edf5;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .detail-value {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .amount {
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* PAYMENT STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .paid {
+            background: #e7f7ef;
+            color: #148456;
+        }
+
+        .pending {
+            background: #fff5df;
+            color: #a66a00;
+        }
+
+        .failed {
+            background: #fff0f0;
+            color: #d34848;
+        }
+
+        /* WARNING MESSAGE */
+
+        .warning-message {
+            color: #b83232;
+            background: #fff5f5;
+            border: 1px solid #ffe0e0;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .delete-form {
+            flex: 1;
+            margin: 0;
+        }
+
+        .delete-btn,
+        .cancel-btn {
+            width: 100%;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #bd3535;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            background: #edf3f9;
+            color: #52677e;
+            border: 1px solid #e0e8f0;
+        }
+
+        .cancel-btn:hover {
+            background: #dfeaf5;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            color: #9aa7b6;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 450px) {
+            .container {
+                padding: 27px 18px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- WARNING -->
+
+        <div class="warning-icon">
+            ⚠️
+        </div>
+
+        <h1>Delete Bill?</h1>
+
+        <p class="subtitle">
+            You are about to permanently delete this billing record
+            from CarePlus Hospital.
+        </p>
+
+        <!-- BILL DETAILS -->
+
+        <div class="bill-card">
+
+            <p class="bill-heading">
+                Invoice Information
+            </p>
+
+            <div class="bill-id-wrapper">
+                <span class="bill-id">
+                    BILL #{{ bill.id }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Invoice Number</span>
+                <span class="detail-value">
+                    {{ bill.invoice_number|default:"Not Generated" }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Patient Name</span>
+                <span class="detail-value">
+                    {{ bill.patient.name }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Appointment ID</span>
+                <span class="detail-value">
+                    #{{ bill.appointment.id }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Total Amount</span>
+                <span class="detail-value amount">
+                    ₹{{ bill.total_amount }}
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Payment Status</span>
+
+                <span class="detail-value">
+
+                    {% if bill.payment_status == 'Paid' %}
+                        <span class="status paid">PAID</span>
+
+                    {% elif bill.payment_status == 'Pending' %}
+                        <span class="status pending">PENDING</span>
+
+                    {% else %}
+                        <span class="status failed">FAILED</span>
+                    {% endif %}
+
+                </span>
+            </div>
+
+        </div>
+
+        <!-- WARNING MESSAGE -->
+
+        <div class="warning-message">
+            <strong>Warning:</strong>
+            This action cannot be undone. Please verify the invoice
+            details before proceeding.
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="buttons">
+
+            <form method="POST" class="delete-form">
+                {% csrf_token %}
+
+                <button type="submit" class="delete-btn">
+                    Yes, Delete Bill
+                </button>
+            </form>
+
+            <a href="{% url 'bill_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

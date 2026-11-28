@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invoice {{ bill.invoice_number }} | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #10548d;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --text: #26384e;
+            --muted: #8190a4;
+            --border: #e4edf5;
+            --success: #148456;
+            --danger: #d34848;
+            --orange: #a66a00;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 38px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 7px 28px rgba(25, 55, 85, 0.07);
+        }
+
+        /* INVOICE HEADER */
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .hospital-name {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 7px;
+        }
+
+        .hospital-name span {
+            color: var(--primary);
+        }
+
+        .hospital-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .hospital-contact {
+            color: #64758a;
+            font-size: 12px;
+        }
+
+        .invoice-label {
+            text-align: right;
+        }
+
+        .invoice-label h2 {
+            color: var(--primary);
+            font-size: 23px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .invoice-label p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* INVOICE META */
+
+        .invoice-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .meta-item label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .meta-item p {
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* PATIENT INFORMATION */
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .patient-section {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .patient-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px 25px;
+        }
+
+        .patient-item label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 7px;
+        }
+
+        .patient-item p {
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* BILLING TABLE */
+
+        .billing-section {
+            padding: 25px 0;
+        }
+
+        .billing-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .billing-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .billing-table th {
+            background: #edf5fc;
+            color: #52677e;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left;
+            padding: 14px;
+        }
+
+        .billing-table td {
+            padding: 16px 14px;
+            color: #40546b;
+            font-size: 13px;
+            border-bottom: 1px solid #edf1f6;
+        }
+
+        .billing-table th:last-child,
+        .billing-table td:last-child {
+            text-align: right;
+        }
+
+        .amount {
+            color: var(--navy);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* TOTAL */
+
+        .total-section {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 8px;
+        }
+
+        .total-box {
+            width: 100%;
+            max-width: 320px;
+            background: #f5f9fd;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #52677e;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .grand-total {
+            border-top: 1px solid #dce6ef;
+            margin-top: 8px;
+            padding-top: 16px;
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .grand-total span:last-child {
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        /* PAYMENT STATUS */
+
+        .payment-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #f7faff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 17px 20px;
+            margin-top: 25px;
+        }
+
+        .payment-summary h3 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .payment-summary p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .paid {
+            background: #e7f7ef;
+            color: var(--success);
+        }
+
+        .pending {
+            background: #fff5df;
+            color: var(--orange);
+        }
+
+        .failed {
+            background: #fff0f0;
+            color: var(--danger);
+        }
+
+        /* THANK YOU */
+
+        .thank-you {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 23px;
+            border-top: 1px solid var(--border);
+        }
+
+        .thank-you h3 {
+            color: var(--primary);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .thank-you p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 19px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .print-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .print-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .back-btn {
+            background: #edf3f9;
+            color: #52677e;
+            border: 1px solid #e0e8f0;
+        }
+
+        .back-btn:hover {
+            background: #dfeaf5;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #9aa7b6;
+            font-size: 10px;
+            margin-top: 22px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 9px;
+            }
+
+            .container {
+                padding: 22px 15px;
+            }
+
+            .invoice-header {
+                flex-direction: column;
+            }
+
+            .invoice-label {
+                text-align: left;
+            }
+
+            .hospital-name {
+                font-size: 23px;
+            }
+
+            .patient-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .total-box {
+                max-width: 100%;
+            }
+        }
+
+        /* PRINT DESIGN */
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background: white !important;
+                padding: 0;
+                color: #26384e;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .container {
+                max-width: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .actions,
+            .footer {
+                display: none !important;
+            }
+
+            .invoice-header,
+            .patient-section,
+            .billing-section,
+            .payment-summary,
+            .thank-you {
+                break-inside: avoid;
+            }
+
+            .billing-table {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HOSPITAL HEADER -->
+
+        <header class="invoice-header">
+
+            <div>
+                <h1 class="hospital-name">
+                    Care<span>Plus</span> Hospital
+                </h1>
+
+                <p class="hospital-subtitle">
+                    Hospital Management System
+                </p>
+
+                <p class="hospital-contact">
+                    Phone: +91 9876543210
+                </p>
+            </div>
+
+            <div class="invoice-label">
+                <h2>PAYMENT INVOICE</h2>
+                <p>Official Billing Document</p>
+            </div>
+
+        </header>
+
+        <!-- INVOICE META -->
+
+        <section class="invoice-meta">
+
+            <div class="meta-item">
+                <label>Invoice Number</label>
+                <p>{{ bill.invoice_number|default:"Not Generated" }}</p>
+            </div>
+
+            <div class="meta-item">
+                <label>Bill ID</label>
+                <p>#{{ bill.id }}</p>
+            </div>
+
+            <div class="meta-item">
+                <label>Invoice Date</label>
+                <p>{{ bill.created_at|date:"d M Y" }}</p>
+            </div>
+
+            <div class="meta-item">
+                <label>Appointment ID</label>
+                <p>#{{ bill.appointment.id }}</p>
+            </div>
+
+        </section>
+
+        <!-- PATIENT DETAILS -->
+
+        <section class="patient-section">
+
+            <h2 class="section-heading">Patient Information</h2>
+
+            <div class="patient-grid">
+
+                <div class="patient-item">
+                    <label>Patient Name</label>
+                    <p>{{ bill.patient.name }}</p>
+                </div>
+
+                <div class="patient-item">
+                    <label>Patient Email</label>
+                    <p>{{ bill.patient.email }}</p>
+                </div>
+
+                <div class="patient-item">
+                    <label>Patient Phone</label>
+                    <p>{{ bill.patient.phone }}</p>
+                </div>
+
+                <div class="patient-item">
+                    <label>Appointment ID</label>
+                    <p>#{{ bill.appointment.id }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BILLING DETAILS -->
+
+        <section class="billing-section">
+
+            <h2 class="section-heading">Billing Details</h2>
+
+            <div class="billing-table-wrapper">
+
+                <table class="billing-table">
+
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Consultation Fee</td>
+                            <td class="amount">
+                                ₹{{ bill.consultation_fee|floatformat:2 }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Medicine Charges</td>
+                            <td class="amount">
+                                ₹{{ bill.medicine_charges|floatformat:2 }}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Other Charges</td>
+                            <td class="amount">
+                                ₹{{ bill.other_charges|floatformat:2 }}
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- TOTAL -->
+
+            <div class="total-section">
+
+                <div class="total-box">
+
+                    <div class="total-row">
+                        <span>Consultation Fee</span>
+                        <span>₹{{ bill.consultation_fee|floatformat:2 }}</span>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Medicine Charges</span>
+                        <span>₹{{ bill.medicine_charges|floatformat:2 }}</span>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Other Charges</span>
+                        <span>₹{{ bill.other_charges|floatformat:2 }}</span>
+                    </div>
+
+                    <div class="total-row grand-total">
+                        <span>Total Amount</span>
+                        <span>₹{{ bill.total_amount|floatformat:2 }}</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PAYMENT SUMMARY -->
+
+        <section class="payment-summary">
+
+            <div>
+                <h3>Payment Status</h3>
+                <p>Current invoice payment information</p>
+            </div>
+
+            <div>
+
+                {% if bill.payment_status == 'Paid' %}
+
+                    <span class="status paid">PAID</span>
+
+                {% elif bill.payment_status == 'Pending' %}
+
+                    <span class="status pending">PENDING</span>
+
+                {% else %}
+
+                    <span class="status failed">FAILED</span>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- THANK YOU -->
+
+        <section class="thank-you">
+
+            <h3>Thank You for Visiting!</h3>
+
+            <p>
+                We wish you good health and a speedy recovery.
+            </p>
+
+            <p>
+                This is a computer-generated invoice.
+            </p>
+
+        </section>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <a href="{% url 'bill_list' %}" class="btn back-btn">
+                ← Back to Bill List
+            </a>
+
+            <button type="button" onclick="window.print()" class="btn print-btn">
+                🖨 Print Invoice
+            </button>
+
+        </div>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System.
+        </div>
+
+    </div>
+
+</body>
+</html>
+ 

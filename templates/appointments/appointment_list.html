@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointment Management | CarePlus Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #10548d;
+            --navy: #102a43;
+            --background: #E8F2FA;
+            --white: #ffffff;
+            --text: #26384e;
+            --muted: #8190a4;
+            --border: #e4edf5;
+            --success: #15966a;
+            --danger: #dc5050;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 25px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 25px rgba(25, 55, 85, 0.07);
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: var(--navy);
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 19px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(23, 105, 170, 0.2);
+        }
+
+        /* SEARCH */
+
+        .search-section {
+            background: #f7faff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 19px;
+            margin-bottom: 25px;
+        }
+
+        .search-title {
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .search-form {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 230px;
+            padding: 13px 15px;
+            background: white;
+            color: var(--text);
+            border: 1px solid #dce5ef;
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.10);
+        }
+
+        .search-btn,
+        .reset-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 21px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .reset-btn {
+            background: #e9eef4;
+            color: #52657b;
+        }
+
+        .reset-btn:hover {
+            background: #dce5ef;
+        }
+
+        /* TABLE HEADING */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .table-heading h2 {
+            color: var(--navy);
+            font-size: 18px;
+        }
+
+        .table-label {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1300px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f2f7fc;
+        }
+
+        th {
+            padding: 16px 13px;
+            text-align: left;
+            color: #62758c;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 13px;
+            color: #52647a;
+            font-size: 12px;
+            border-bottom: 1px solid #edf1f6;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f5faff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .appointment-id {
+            color: #8493a5;
+            font-weight: 700;
+        }
+
+        .patient-name {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .doctor-name {
+            color: #526b83;
+            font-weight: 600;
+        }
+
+        .reason {
+            max-width: 180px;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATUS UPDATE FORM */
+
+        .status-form {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 210px;
+        }
+
+        .status-select {
+            min-width: 115px;
+            padding: 9px 8px;
+            border: 1px solid #dce5ef;
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-size: 11px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .status-select:focus {
+            border-color: var(--primary);
+        }
+
+        .update-btn {
+            padding: 9px 11px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .update-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 8px 11px;
+            color: white;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .view-btn {
+            background: #1769aa;
+        }
+
+        .view-btn:hover {
+            background: #10548d;
+        }
+
+        .edit-btn {
+            background: #64748b;
+        }
+
+        .edit-btn:hover {
+            background: #475569;
+        }
+
+        .delete-btn {
+            background: #dc5050;
+        }
+
+        .delete-btn:hover {
+            background: #bd3535;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* BACK BUTTON */
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            padding: 11px 17px;
+            background: #edf5fc;
+            color: var(--primary);
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back:hover {
+            background: #dcecf9;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+            color: #9aa7b6;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 14px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-input {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .search-btn,
+            .reset-btn {
+                width: 100%;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="heading">
+                <h1>Appointment Management</h1>
+                <p class="subtitle">
+                    Manage patient appointments, schedules and booking status.
+                </p>
+            </div>
+
+            <a href="{% url 'add_appointment' %}" class="add-btn">
+                ＋ Book New Appointment
+            </a>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <p class="search-title">Search Appointments</p>
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    class="search-input"
+                    placeholder="Search patient, doctor, status or reason..."
+                >
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a href="{% url 'appointment_list' %}" class="reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- APPOINTMENT TABLE -->
+
+        <div class="table-heading">
+            <h2>Appointment Records</h2>
+            <span class="table-label">Appointment Directory</span>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Update Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in appointments %}
+
+                    <tr>
+
+                        <td class="appointment-id">
+                            #{{ appointment.id }}
+                        </td>
+
+                        <td class="patient-name">
+                            {{ appointment.patient.name }}
+                        </td>
+
+                        <td class="doctor-name">
+                            Dr. {{ appointment.doctor.name }}
+                        </td>
+
+                        <td>
+                            {{ appointment.appointment_date|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ appointment.appointment_time|time:"h:i A" }}
+                        </td>
+
+                        <td class="reason">
+                            {{ appointment.reason }}
+                        </td>
+
+                        <!-- STATUS UPDATE -->
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                action="{% url 'update_appointment_status' appointment.id %}"
+                                class="status-form">
+
+                                {% csrf_token %}
+
+                                <select name="status" class="status-select">
+
+                                    <option value="Pending" {% if appointment.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Confirmed" {% if appointment.status == 'Confirmed' %}selected{% endif %}>
+                                        Confirmed
+                                    </option>
+
+                                    <option value="Completed" {% if appointment.status == 'Completed' %}selected{% endif %}>
+                                        Completed
+                                    </option>
+
+                                    <option value="Cancelled" {% if appointment.status == 'Cancelled' %}selected{% endif %}>
+                                        Cancelled
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+                                <a
+                                    href="{% url 'appointment_detail' appointment.id %}"
+                                    class="action-btn view-btn">
+                                    View
+                                </a>
+
+                                <a
+                                    href="{% url 'edit_appointment' appointment.id %}"
+                                    class="action-btn edit-btn">
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{% url 'delete_appointment' appointment.id %}"
+                                    class="action-btn delete-btn">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="empty">
+                            <span class="empty-icon">📅</span>
+                            No appointments found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- BACK BUTTON -->
+
+        <a href="/" class="back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="footer">
+            © 2026 CarePlus Hospital Management System. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>
